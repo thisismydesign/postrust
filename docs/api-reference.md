@@ -71,6 +71,8 @@ CREATE FUNCTION report() RETURNS SETOF totals
   LANGUAGE sql STABLE SET statement_timeout = '5s'
   AS $$ SELECT * FROM totals $$;
 ```
+One that returns plain values, `SETOF int` say, has rows of one column with the
+name of the function: `/api/rpc/numbers?numbers=gt.3&order=numbers.desc&limit=2`.
 
 > [!WARNING]
 > PostgreSQL lets every role execute a new function. One created in an exposed

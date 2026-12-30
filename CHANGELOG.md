@@ -33,6 +33,21 @@ releases are described by their tags and the pull requests behind them.
   `CREATE FUNCTION ... SET statement_timeout = '5s'`. They only count if they are
   set before the statement that calls it, and PostgreSQL sets them after. They win
   over what `PGRST_ROLE_SETTINGS` gives the role.
+- **REST: a function that returns plain values**, `RETURNS int` or `SETOF text`
+  say, **is read like a table of one column**, with the name of the function:
+  - `PGRST_DB_MAX_ROWS` holds for it, and cuts what came back whole. On Workers it
+    is 1000 where nothing else is set.
+  - `select`, a filter or `order` with another name is 400. It was ignored, also
+    PostgREST's `pgrst_scalar`.
+  - `limit=0` no longer runs it.
+
+### Fixed
+
+- **`limit`, `offset` and `Range` hold for a function that returns plain values**,
+  and so do filters and `order`: `/rpc/numbers?numbers=gt.3&order=numbers.desc`.
+  All of them came back whatever was asked, and `Content-Range` said they began at
+  the offset. `Prefer: timezone` and a media type's handler for `anyelement` count
+  for them too.
 
 ## 5.1.0
 
