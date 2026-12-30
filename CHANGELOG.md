@@ -71,6 +71,11 @@ releases are described by their tags and the pull requests behind them.
 
 - **In compatibility mode the last line of a `text/csv` response ends without a
   line break**, and one with no rows is a line break alone, as in PostgREST.
+### Added
+
+- **`PGRST_ROLE_SETTINGS` takes any setting**, under `settings`:
+  `{"anon":{"settings":{"work_mem":"8MB"}}}`. It took the isolation level and the
+  statement timeout. In Rust it is `RoleSettings::settings`.
 
 ## 5.1.0
 
