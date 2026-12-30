@@ -26,6 +26,13 @@ releases are described by their tags and the pull requests behind them.
   PostgREST. One that was not JSON was refused.
 - **`Content-Type` is read in any case**, `application/JSON` say, and the first
   counts where it holds two.
+### Fixed
+
+- **A function's own `statement_timeout`, `plan_filter.statement_cost_limit` and
+  `default_transaction_isolation` hold for its call over REST**, as in PostgREST:
+  `CREATE FUNCTION ... SET statement_timeout = '5s'`. They only count if they are
+  set before the statement that calls it, and PostgreSQL sets them after. They win
+  over what `PGRST_ROLE_SETTINGS` gives the role.
 
 ## 5.1.0
 
