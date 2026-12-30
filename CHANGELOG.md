@@ -76,6 +76,10 @@ releases are described by their tags and the pull requests behind them.
 - **`PGRST_ROLE_SETTINGS` takes any setting**, under `settings`:
   `{"anon":{"settings":{"work_mem":"8MB"}}}`. It took the isolation level and the
   statement timeout. In Rust it is `RoleSettings::settings`.
+### Changed
+
+- **A read of many rows takes less time.** Its rows were copied twice on the way
+  to the answer.
 
 ## 5.1.0
 
