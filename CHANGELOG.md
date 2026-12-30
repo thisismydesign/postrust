@@ -67,6 +67,10 @@ releases are described by their tags and the pull requests behind them.
 - **REST: of two `select`s, `columns` or `on_conflict`s the first counts**, as in
   PostgREST. The last did, so a request that has two different ones is answered
   differently.
+### Fixed
+
+- **In compatibility mode the last line of a `text/csv` response ends without a
+  line break**, and one with no rows is a line break alone, as in PostgREST.
 
 ## 5.1.0
 
