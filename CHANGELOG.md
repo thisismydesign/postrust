@@ -59,6 +59,11 @@ releases are described by their tags and the pull requests behind them.
 - **A point inside a quoted name in `or=(...)` and `and=(...)` is part of the
   name**: `or=("a.b".eq.1,id.eq.2)`. The name was cut there and the request
   refused.
+### Fixed
+
+- **A column whose name begins with `pgrst_spread_` is in the answer.** It was
+  taken for an embed's and left out, of a read with no embed too, and so was a
+  key of a JSON value.
 
 ## 5.1.0
 

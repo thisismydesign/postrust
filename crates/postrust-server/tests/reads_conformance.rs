@@ -209,6 +209,14 @@ async fn schema() {
         format!("CREATE FUNCTION {s}.pets() RETURNS int LANGUAGE sql AS $$ SELECT 5 $$"),
         format!("CREATE FUNCTION {s}.same(x anyelement DEFAULT ROW(1, 2)) RETURNS anyelement LANGUAGE sql AS $$ SELECT x $$"),
         format!("CREATE FUNCTION {s}.loose() RETURNS SETOF record LANGUAGE sql AS $$ VALUES (1, 'a') $$"),
+        // Names that begin as an embed's do inside the statement.
+        format!(
+            "CREATE TABLE {s}.lookalikes (id int PRIMARY KEY, pgrst_spread_note text, \
+             data jsonb, todo_id int REFERENCES {s}.todos(id))"
+        ),
+        format!(
+            "INSERT INTO {s}.lookalikes VALUES (1, 'n', '{{\"pgrst_spread_k\": {{\"a\": 1}}}}', 2)"
+        ),
         format!("GRANT SELECT ON ALL TABLES IN SCHEMA {s} TO web_anon"),
         format!("CREATE TABLE {s}.locked (id int, tags text[])"),
         format!("INSERT INTO {s}.locked VALUES (1, '{{l}}'), (2, '{{m}}')"),
@@ -458,6 +466,16 @@ async fn reads_match_postgrest() {
             json!([{"id": 1}, {"id": 3}, {"id": 2}]),
             "compat={compat}"
         );
+        // A column, or a key of a JSON value, named like a spread is no spread.
+        let row = json!({"pgrst_spread_note": "n", "data": {"pgrst_spread_k": {"a": 1}}});
+        let (_, body) = ask("/lookalikes?select=pgrst_spread_note,data").await;
+        assert_eq!(body, json!([row]), "compat={compat}");
+        let (_, body) = ask("/lookalikes?select=pgrst_spread_note,data,...todos(name)").await;
+        let mut spread = row.clone();
+        spread["name"] = json!("b");
+        assert_eq!(body, json!([spread]), "compat={compat}");
+        let (_, body) = ask("/todos?select=lookalikes(pgrst_spread_note,data)&id=eq.2").await;
+        assert_eq!(body, json!([{"lookalikes": [row]}]), "compat={compat}");
 
         // C1: a malformed JSON operand says where and what.
         let (status, body) = ask("/arrays?select=data->>--34").await;
