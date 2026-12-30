@@ -48,6 +48,17 @@ releases are described by their tags and the pull requests behind them.
   All of them came back whatever was asked, and `Content-Range` said they began at
   the offset. `Prefer: timezone` and a media type's handler for `anyelement` count
   for them too.
+### Fixed
+
+- **`order` takes quoted names**, as `select` and filters do: `order="Name".desc`,
+  `order="my rel"("a.b")`. The quotes were taken for part of the name, and a
+  comma or a point inside them for the end of it.
+- **A key of a JSON path can be quoted**, in `select`, filters and `order`:
+  `data->"a, b"`. The quotes were taken for part of the key, so a filter matched
+  nothing and a selected value was null.
+- **A point inside a quoted name in `or=(...)` and `and=(...)` is part of the
+  name**: `or=("a.b".eq.1,id.eq.2)`. The name was cut there and the request
+  refused.
 
 ## 5.1.0
 
