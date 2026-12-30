@@ -80,6 +80,12 @@ releases are described by their tags and the pull requests behind them.
 
 - **A read of many rows takes less time.** Its rows were copied twice on the way
   to the answer.
+### Changed
+
+- **A transaction's isolation level and `READ ONLY` are sent with its `BEGIN`**,
+  which saves a REST request over sqlx a round trip or two. A `BEGIN` that is
+  refused is still logged as an error, now as `Query error: could not begin a
+  transaction: …`.
 
 ## 5.1.0
 
