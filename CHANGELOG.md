@@ -64,6 +64,9 @@ releases are described by their tags and the pull requests behind them.
 - **A column whose name begins with `pgrst_spread_` is in the answer.** It was
   taken for an embed's and left out, of a read with no embed too, and so was a
   key of a JSON value.
+- **REST: of two `select`s, `columns` or `on_conflict`s the first counts**, as in
+  PostgREST. The last did, so a request that has two different ones is answered
+  differently.
 
 ## 5.1.0
 
