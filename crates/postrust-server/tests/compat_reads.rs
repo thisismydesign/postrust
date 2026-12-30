@@ -186,7 +186,8 @@ async fn postgresql_writes_what_this_server_does() {
             }
             assert_eq!(theirs.headers, ours.headers, "{path}");
             let [ours, theirs] = [ours, theirs].map(|answer| {
-                let text = Value::String(answer.body.clone());
+                // The last line of a CSV ends in default mode alone.
+                let text = Value::String(answer.body.trim_end_matches('\n').to_string());
                 serde_json::from_str::<Value>(&answer.body).unwrap_or(text)
             });
             assert_eq!(theirs, ours, "{path}");
