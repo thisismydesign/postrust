@@ -86,6 +86,16 @@ releases are described by their tags and the pull requests behind them.
   which saves a REST request over sqlx a round trip or two. A `BEGIN` that is
   refused is still logged as an error, now as `Query error: could not begin a
   transaction: …`.
+- **In compatibility mode the JSON of a table or view read is PostgreSQL's**, as
+  PostgREST's is. It has the columns in `select` order, PostgreSQL's white space
+  and fractions of a second, and a `timestamptz` in the session's time zone. A
+  `numeric` that is `NaN` or infinite is text, and was null. A client that parses
+  the JSON has to do nothing, unless it compares such values as text.
+
+### Changed
+
+- **A read of many rows takes less of this server's time in compatibility mode.**
+  PostgreSQL has a little more to do for it.
 
 ## 5.1.0
 
